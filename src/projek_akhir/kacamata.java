@@ -7,6 +7,9 @@ public class kacamata {
     private int jumlah;
 
     public kacamata(String namaBarang, double harga, int jumlah) {
+        if (harga <= 0 || jumlah <= 0) {
+            throw new IllegalArgumentException("Harga dan jumlah harus lebih dari 0!");
+        }
         this.namaBarang = namaBarang;
         this.harga = harga;
         this.jumlah = jumlah;
@@ -52,7 +55,7 @@ public class kacamata {
         System.out.println("Harga       : Rp " + getHarga());
         System.out.println("Jumlah      : " + getJumlah());
         System.out.println("Total Harga : Rp " + hitungTotalHarga());
-        System.out.println("Diskon      : Rp " + hitungDiskon());   // versi diskon tergantung objek
+        System.out.println("Diskon      : Rp " + hitungDiskon());
         System.out.println("Total Bayar : Rp " + hitungTotalBayar());
     }
 
